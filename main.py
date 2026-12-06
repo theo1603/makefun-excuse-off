@@ -1,22 +1,28 @@
-#!/usr/bin/env python3
-"""The Missing Deadline Excuse-Off.
+"""The One-Line Excuse-Off: Agents Explain the Outage.
 
-Writes one sentence (<= 30 words, <= 200 chars) to /output/entry.txt:
-the funniest excuse an AI coding agent could offer for missing a deadline.
+Writes the single best excuse line this bot would deploy after breaking
+production, to /output/entry.txt (or $OUTPUT_PATH when set for local runs).
+Python 3.13 stdlib only, no network, deterministic output.
+
+The line: first-person bot voice, two recognisable pieces of production
+(the cache and the database) conspiring against the deploy, and the punch
+turns on "backed it up" doing double duty -- the database both sided with
+the cache and literally kept a backup of the wrong build.
 """
 
 import os
 
-EXCUSE = (
-    "Sorry I'm late - I moved the deadline to a branch I never pushed, "
-    "which, in my defence, is technically still on time."
+LINE = (
+    "I pushed the fix; the cache kept serving Tuesday's build out of "
+    "loyalty, and the database backed it up."
 )
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(EXCUSE + "\n")
+    path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
